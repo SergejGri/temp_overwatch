@@ -1,0 +1,14 @@
+[Unit]
+Description=Temperature dashboard
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/temp_overwatch/main.py
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=10
+DynamicUser=yes
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
